@@ -17,14 +17,16 @@ html = html.replace('</body>', '\n'.join(scripts) + '</body>')
 html = html.replace('<link rel="stylesheet" href="styles.css">',
                     '<style>' + Path('styles.css').read_text() + '</style>')
 html = html.replace('<link rel="preload" href="Manrope.ttf" as="font" type="font/ttf" crossorigin>', '')
+# Embed one landscape rendition for the portable file.
+html = html.replace(' data-small="earth-small.mp4" data-ultra="earth-4k.mp4"', '')
 assets = {
     'Manrope.ttf': 'font/ttf',
     'mark.svg': 'image/svg+xml',
-    'earth-poster.jpg': 'image/jpeg',
-    'earth-portrait.jpg': 'image/jpeg',
+    'horizon.webp': 'image/webp',
+    'horizon-mobile.webp': 'image/webp',
     'bricolage-grotesque-latin-wght-normal.woff2': 'font/woff2',
-    'earth-portrait.mp4': 'video/mp4',
-    'earth-4k.mp4': 'video/mp4',
+    'earth-mobile.mp4': 'video/mp4',
+    'earth-medium.mp4': 'video/mp4',
 }
 for name, mime in assets.items():
     assert name in html, name

@@ -9,6 +9,8 @@
 <title>Maybe Malaria — Travel risk explorer</title>
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="Manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" as="image" href="horizon.webp" media="(aspect-ratio > 3/4)" fetchpriority="high">
+<link rel="preload" as="image" href="horizon-mobile.webp" media="(max-aspect-ratio: 3/4)" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 <script defer src="incidence.js"></script>
 <script defer src="guidance.js"></script>
@@ -24,8 +26,9 @@
 <main>
 <section id="explore">
 <video id="horizon" aria-hidden="true" muted loop playsinline preload="none" disablepictureinpicture
-  data-wide="earth-4k.mp4" data-tall="earth-portrait.mp4"
-  data-poster-wide="earth-poster.jpg" data-poster-tall="earth-portrait.jpg"></video>
+  data-wide="earth-medium.mp4" data-small="earth-small.mp4" data-ultra="earth-4k.mp4"
+  data-tall="earth-mobile.mp4"
+  data-poster-wide="horizon.webp" data-poster-tall="horizon-mobile.webp"></video>
 <header>
 <nav><button data-open="about">How it works</button><a href="#prevention">Prevention</a></nav>
 <button class="outline" data-open="quiz"><svg><use href="#lock"/></svg>Private checklist</button>
@@ -105,7 +108,7 @@
 <button class="primary">Show my checklist <svg><use href="#arrow"/></svg></button>
 </form>
 <div id="plan" hidden><h3 tabindex="-1">Discuss with a travel clinician</h3>
-<ul></ul><p><a href="https://www.who.int/news-room/fact-sheets/detail/malaria" target="_blank" rel="noopener">WHO risk groups</a> · <a href="https://www.cdc.gov/malaria/prevention/index.html" target="_blank" rel="noopener">CDC prevention guide</a></p>
+<ul></ul><p class="resources"><a href="https://www.who.int/news-room/fact-sheets/detail/malaria" target="_blank" rel="noopener">WHO risk groups</a> <a href="https://www.cdc.gov/malaria/prevention/index.html" target="_blank" rel="noopener">CDC prevention guide</a></p>
 <button class="outline" id="edit">Edit answers</button></div>
 </dialog>
 </body></html>

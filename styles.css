@@ -97,6 +97,21 @@ svg {
   --accent: #a0caff;
 }
 
+#explore::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 10%;
+  background: linear-gradient(transparent, #060811);
+  pointer-events: none;
+  z-index: -1;
+}
+#plan .resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
 #horizon {
   position: absolute;
   inset: 0;
@@ -320,7 +335,6 @@ h1,h2 {
   align-items: center;
   gap: 12px;
   text-align: left;
-  border-top: 1px solid var(--line);
   padding: 11px 0;
   cursor: pointer;
 }
@@ -395,8 +409,7 @@ h2 {
 
 .columns {
   margin: 38px 0 26px;
-  border-block: 1px solid var(--line);
-  padding: 34px 0;
+  padding: 8px 0;
 }
 
 h3 {
@@ -468,10 +481,6 @@ p:not(.intro>p),li {
   margin: 24px 6px 18px 0;
 }
 
-#prevention,footer {
-  border-top: 1px solid var(--line);
-}
-
 #prevention {
   grid-template-columns: 38% 1fr;
 }
@@ -498,10 +507,6 @@ summary:after {
 
 details[open] summary:after {
   background-size: 100% 2px,0 0;
-}
-
-details {
-  border-bottom: 1px solid var(--line);
 }
 
 details p {
@@ -584,7 +589,6 @@ li {
 @keyframes arrive {
   from {
     opacity: .1;
-    filter: blur(9px);
     translate: 0 18px;
   }
 }

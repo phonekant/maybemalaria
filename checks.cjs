@@ -35,3 +35,8 @@ for(const file of ['script.js','scene.js']) {
 }
 assert.ok(!html.includes('WesHack'));
 console.log('Passed destination rules, five-year series, page references and script syntax.');
+assert.doesNotMatch(html + read('script.js'), /·|&middot;|&#x20;/);
+assert.doesNotMatch(read('styles.css'), /border-(top|bottom|block):/);
+for (const [, file] of html.matchAll(/data-(?:wide|small|ultra|tall|poster-wide|poster-tall)="([^"]+)"/g)) {
+  assert.ok(fs.statSync(file).size > 0, file);
+}

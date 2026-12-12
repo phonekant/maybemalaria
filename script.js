@@ -117,7 +117,7 @@ byId('near').onclick = () => {
   }, unavailable, {timeout: 10000, maximumAge: 60000});
 };
 
-async function show(place) {
+function show(place) {
   const signal = begin();
   const latitude = place.latitude.toFixed(2);
   const longitude = place.longitude.toFixed(2);
@@ -131,11 +131,22 @@ async function show(place) {
   guide.href = slug ? 'https://wwwnc.cdc.gov/travel/destinations/traveler/none/' + slug : destinations;
   guide.textContent = slug ? 'CDC guide for ' + place.country : 'Find your destination at CDC';
   metrics.replaceChildren();
-  weather.textContent = 'Loading local conditions…';
+  weather.textContent = '';
   report.hidden = false;
-  if (document.activeElement !== byId('weather').querySelector('button')) byId('conditions').open = false;
+  const conditions = byId('conditions');
+  conditions.open = false;
+  conditions.ontoggle = () => {
+    if (!conditions.open || signal.aborted) return;
+    conditions.ontoggle = null;
+    return loadWeather(latitude, longitude, stamp, signal);
+  };
   report.focus({preventScroll:true});
   report.scrollIntoView({block:'start'});
+}
+
+async function loadWeather(latitude, longitude, stamp, signal) {
+  if (signal.aborted) return;
+  weather.textContent = 'Loading local conditions…';
   try {
     const data = await request('https://api.open-meteo.com/v1/forecast', {
       latitude, longitude, current:'temperature_2m,relative_humidity_2m,precipitation', timezone:'auto'
@@ -159,7 +170,7 @@ async function show(place) {
       group.append(term, detail);
       metrics.append(group);
     }
-    stamp.append(' · ' + current.time.replace('T',' ') + ' local time');
+    stamp.append(' — ' + current.time.replace('T',' ') + ' local time');
     const source = document.createElement('a');
     source.href = 'https://open-meteo.com/';
     source.textContent = 'Open-Meteo';
@@ -168,7 +179,7 @@ async function show(place) {
     if (signal.aborted) return;
     const retry = document.createElement('button');
     retry.textContent = 'Retry weather';
-    retry.onclick = () => show(place);
+    retry.onclick = () => loadWeather(latitude, longitude, stamp, signal);
     weather.replaceChildren('Local weather unavailable. ', retry);
   }
 }
@@ -236,8 +247,8 @@ function displayRisk(place) {
   const source = byId('source');
   source.hidden = !result.source;
   source.href = result.source || destinations;
-  source.textContent = result.source === whoSource ? 'WHO country list' : 'UK travel guidance · July 2026';
-  byId('country').textContent = (place.country || 'National') + ' · Annual incidence';
+  source.textContent = result.source === whoSource ? 'WHO country list' : 'UK travel guidance (July 2026)';
+  byId('country').textContent = place.country ? 'Annual incidence in ' + place.country : 'National annual incidence';
   const trend = byId('trend');
   trend.replaceChildren();
   const rates = incidence[place.country_code];
