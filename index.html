@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10130f">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Explore local weather and malaria prevention resources for your next trip. Build a private checklist for a travel clinic visit.">
+<title>Maybe Malaria — A travel field guide</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="styles.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="loc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+</defs></svg>
+<header>
+<a href="./" class="brand"><img src="mark.svg" alt="" width="40" height="40">Maybe Malaria</a>
+<nav><a href="#explore">Explore</a><a href="#prevention">Prevention</a><button data-open="about">About</button></nav>
+<button class="outline" data-open="quiz"><svg><use href="#lock"/></svg>Private checklist</button>
+</header>
+<main>
+<section id="explore">
+<div class="intro">
+<h1>Explore malaria<br><em>by location</em></h1>
+<p>Find local conditions and malaria prevention guidance for your destination.</p>
+<form id="search" role="search">
+<svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+<input id="city" type="search" placeholder="Search a city or town" aria-label="City or town" autocomplete="off" required maxlength="100" minlength="2" aria-controls="matches">
+<button class="gold">Search <svg><use href="#arrow"/></svg></button>
+</form>
+<div id="notice" role="status"></div>
+<div id="matches"></div>
+<div class="shortcuts"><button id="near"><svg><use href="#loc"/></svg>Use my location</button>
+<span>Try <button data-city="Nairobi">Nairobi</button> <button data-city="Bangkok">Bangkok</button> <button data-city="Accra">Accra</button></span></div>
+<noscript>Enable JavaScript to search. You can still use the prevention guide below.</noscript>
+</div>
+<figure>
+<div class="plate"><img src="mosquito.webp" alt="Golden engraving of a mosquito with patterned wings and long legs" width="1254" height="1254" fetchpriority="high"></div>
+<figcaption><span>Fig. 01</span> <i>Anopheles</i></figcaption>
+</figure>
+</section>
+<section id="report" hidden tabindex="-1">
+<button id="reset">Change location</button>
+<h2 id="place"></h2><p id="stamp"></p>
+<dl id="metrics"></dl>
+<p id="weather" role="status"></p>
+<p>Weather alone cannot show whether malaria spreads here. Check the areas on your route in the CDC travel guide.</p>
+<a class="gold" id="guide" target="_blank" rel="noopener">CDC travel guide</a>
+<button class="outline" data-open="quiz">Build my checklist</button>
+</section>
+<section id="prevention">
+<h2>Prevention guide</h2>
+<div>
+<details><summary>Before you travel</summary><p>Check <a href="https://wwwnc.cdc.gov/travel/destinations/list">CDC destination guidance</a> for each stop. Ask a travel clinician whether you need malaria medicine. If prescribed, follow the schedule before, during and after your trip.</p></details>
+<details><summary>How to prevent mosquito bites</summary><p>Use an EPA-registered insect repellent as directed. Wear long sleeves and pants. Sleep in a screened or air-conditioned room, or under an insecticide-treated net. <a href="https://www.cdc.gov/malaria/prevention/index.html">Read CDC prevention advice</a>.</p></details>
+<details><summary>When to seek medical care</summary><p>Get medical care immediately for fever or flu-like symptoms during travel in a malaria area or within a year after return. Tell the clinician where and when you traveled. <a href="https://www.cdc.gov/malaria/prevention/index.html">See CDC guidance</a>.</p></details>
+</div>
+</section>
+</main>
+<footer>Maybe Malaria · WesHack 2024 <button data-open="about">Sources &amp; privacy</button></footer>
+<dialog id="about" aria-labelledby="about-title">
+<button class="close" aria-label="Close">×</button>
+<h2 id="about-title">About the guide</h2>
+<p>Maybe Malaria began at WesHack 2024. This educational guide cannot diagnose malaria or estimate your chance of infection.</p>
+<p>Searches go to <a href="https://open-meteo.com/">Open-Meteo</a>, which uses GeoNames for place names. When you select a place, we send coordinates rounded to two decimals for weather and terrain data. Device location requires your permission.</p>
+<p>Checklist answers stay in this tab and clear when you close the checklist. The site uses no analytics.</p>
+<p>Health resources come from the <a href="https://www.cdc.gov/malaria/prevention/index.html">CDC</a> and <a href="https://www.who.int/news-room/fact-sheets/detail/malaria">WHO</a>. The mosquito print is an AI illustration for decoration.</p>
+</dialog>
+<dialog id="quiz" aria-labelledby="quiz-title">
+<button class="close" aria-label="Close and clear answers">×</button>
+<h2 id="quiz-title">Private checklist</h2>
+<form id="questions" autocomplete="off">
+<p>Which topics apply to your trip? All are optional. Your answers stay in this tab and clear when you close this window.</p>
+<label><input type="checkbox" value="first">First visit to this area</label>
+<label><input type="checkbox" value="child">Travel with a child under five</label>
+<label><input type="checkbox" value="pregnancy">Pregnancy</label>
+<label><input type="checkbox" value="hiv">Living with HIV</label>
+<button class="gold">Show my checklist <svg><use href="#arrow"/></svg></button>
+</form>
+<div id="plan" hidden><h3 tabindex="-1">Discuss with a travel clinician</h3>
+<ul></ul><p><a href="https://www.who.int/news-room/fact-sheets/detail/malaria" target="_blank" rel="noopener">WHO risk groups</a> · <a href="https://www.cdc.gov/malaria/prevention/index.html" target="_blank" rel="noopener">CDC prevention guide</a></p>
+<button class="outline" id="edit">Edit answers</button></div>
+</dialog>
+</body></html>
