@@ -9,6 +9,7 @@ const weather = byId('weather');
 const metrics = byId('metrics');
 const destinations = 'https://wwwnc.cdc.gov/travel/destinations/list';
 const examples = {
+  Yangon: ['Myanmar', 'MM', 16.81, 96.16],
   Nairobi: ['Kenya', 'KE', -1.29, 36.82],
   Bangkok: ['Thailand', 'TH', 13.76, 100.50],
   Accra: ['Ghana', 'GH', 5.56, -0.19]
@@ -83,9 +84,16 @@ byId('search').onsubmit = async event => {
   }
 };
 city.oninput = begin;
+city.onkeydown = event => { if (event.key === 'Escape') begin(); };
+matches.onkeydown = event => {
+  if (event.key === 'Escape') { begin(); city.focus(); }
+  if (event.key === 'ArrowDown') event.target.nextElementSibling?.focus();
+  if (event.key === 'ArrowUp') (event.target.previousElementSibling || city).focus();
+};
 byId('reset').onclick = () => {
   begin();
-  city.focus();
+  byId('explore').scrollIntoView();
+  city.focus({preventScroll:true});
   city.select();
 };
 for (const button of document.querySelectorAll('[data-city]')) {
@@ -115,6 +123,7 @@ async function show(place) {
   const longitude = place.longitude.toFixed(2);
   city.value = place.name === 'Your location' ? '' : place.name;
   byId('place').textContent = label(place);
+  displayRisk(place);
   const stamp = byId('stamp');
   stamp.textContent = latitude + '°, ' + longitude + '°';
   const guide = byId('guide');
@@ -124,6 +133,7 @@ async function show(place) {
   metrics.replaceChildren();
   weather.textContent = 'Loading local conditions…';
   report.hidden = false;
+  if (document.activeElement !== byId('weather').querySelector('button')) byId('conditions').open = false;
   report.focus({preventScroll:true});
   report.scrollIntoView({block:'start'});
   try {
@@ -167,6 +177,9 @@ const quiz = byId('quiz');
 const questions = byId('questions');
 const plan = byId('plan');
 const prompts = {
+  outdoors: 'Plan a repellent and clothing routine for evenings and nights outside.',
+  sleep: 'Ask about an insecticide-treated net and how to use it at each overnight stop.',
+  long: 'Review the dates of every stop and how to cover the full trip with any prescribed medicine.',
   first: 'Review each stop, travel date and overnight stay. Ask which areas have malaria transmission.',
   child: 'Bring the child’s age and weight. Ask about suitable medicine and mosquito protection for young children.',
   pregnancy: 'Discuss whether to postpone travel and which prevention options are safe during pregnancy.',
@@ -210,3 +223,39 @@ window.addEventListener('pagehide', () => {
   quiz.close();
   clearAnswers();
 });
+
+function displayRisk(place) {
+  const result = assess(place);
+  const locationActions = byId('reset');
+  locationActions.textContent = place.country_code ? 'Change location' : 'Enter city for risk guidance';
+  byId('scope').textContent = result.scope;
+  const risk = byId('risk');
+  risk.textContent = result.level;
+  risk.dataset.level = result.level;
+  byId('reason').textContent = result.note;
+  const source = byId('source');
+  source.hidden = !result.source;
+  source.href = result.source || destinations;
+  source.textContent = result.source === whoSource ? 'WHO country list' : 'UK travel guidance · July 2026';
+  byId('country').textContent = (place.country || 'National') + ' · Annual incidence';
+  const trend = byId('trend');
+  trend.replaceChildren();
+  const rates = incidence[place.country_code];
+  byId('units').textContent = rates
+    ? 'Estimated cases per 1,000 people at risk per year, nationwide.'
+    : 'No national series available for this selection. Missing data does not imply zero cases.';
+  if (!rates) return;
+  const peak = Math.max(...rates, 0.01);
+  rates.forEach((rate, index) => {
+    const bar = document.createElement('div');
+    const amount = document.createElement('b');
+    const column = document.createElement('i');
+    const year = document.createElement('span');
+    amount.textContent = rate === null ? '—' : rate.toLocaleString('en', {maximumFractionDigits:3});
+    year.textContent = 2020 + index;
+    column.style.height = (100 * rate / peak) + 'px';
+    column.style.animationDelay = index * 70 + 'ms';
+    bar.append(amount, column, year);
+    trend.append(bar);
+  });
+}

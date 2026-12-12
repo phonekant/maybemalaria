@@ -1,3 +1,11 @@
-# Field guide
+# Maybe Malaria
 
-Use an antique natural history print against near-black olive (#10130f). Set headings in Newsreader with warm ivory (#f7efdf) and use gold (#efc282) for the italic location phrase and interactive accents. Keep practical text in a sans serif. Use thin rules to separate the guide from search. Place the print beside the search on desktop and below it on phones. Respect reduced motion.
+## Search and motion
+
+Horizon centers the search above a rendered 4K orbital sunrise. Use Bricolage Grotesque for headings. Keep the top left clear and the pause control at bottom right. The imagery is decorative.
+
+Use Manrope for controls, prose and data. Limit display text to 6rem and tracking to −0.04em. Keep body copy within 68ch. Keep interactive targets at least 44px tall. The keyboard focus ring and labels must remain visible over the video. Pause rendering offscreen and honor reduced motion on load and when preferences change.
+
+## Reading a result
+
+Keep the city or country guidance and national incidence series separately labeled. Preserve units, year and source. Always use text for risk levels. Weather is secondary. Never infer safety from a missing record.
